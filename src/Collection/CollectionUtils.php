@@ -38,8 +38,7 @@ class CollectionUtils
     /**
      * Collect the values of an iterable into a list, dropping its keys.
      *
-     * Unlike `new Collection($traversable)`, this keeps every value of a generator
-     * that repeats keys, e.g. through multiple `yield from`.
+     * Unlike `new Collection($traversable)`, this keeps every value of a generator that repeats keys, e.g. through multiple `yield from`.
      *
      * @template TValue
      *
