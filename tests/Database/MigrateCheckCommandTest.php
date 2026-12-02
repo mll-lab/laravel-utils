@@ -2,15 +2,13 @@
 
 namespace MLL\LaravelUtils\Tests\Database;
 
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Testing\PendingCommand;
 use MLL\LaravelUtils\Tests\DBTestCase;
 
 use function Safe\file_put_contents;
-use function Safe\glob;
 use function Safe\mkdir;
-use function Safe\rmdir;
-use function Safe\unlink;
 
 final class MigrateCheckCommandTest extends DBTestCase
 {
@@ -203,10 +201,6 @@ final class MigrateCheckCommandTest extends DBTestCase
 
     private function cleanupTempPath(string $path): void
     {
-        foreach (glob($path . '/*') as $file) {
-            assert(is_string($file));
-            unlink($file);
-        }
-        rmdir($path);
+        File::deleteDirectory($path);
     }
 }
