@@ -1,5 +1,11 @@
 # Changelog
 
+## [10.23.0](https://github.com/mll-lab/laravel-utils/compare/v10.22.0...v10.23.0) (2026-12-02)
+
+### Features
+
+* add CollectionUtils::fromValues ([#63](https://github.com/mll-lab/laravel-utils/issues/63)) ([f12f099](https://github.com/mll-lab/laravel-utils/commit/f12f099da255b4af79401c0daffb9b54033644a2))
+
 ## [10.22.0](https://github.com/mll-lab/laravel-utils/compare/v10.21.0...v10.22.0) (2026-11-18)
 
 ### Features
