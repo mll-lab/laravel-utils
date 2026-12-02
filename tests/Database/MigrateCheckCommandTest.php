@@ -2,15 +2,13 @@
 
 namespace MLL\LaravelUtils\Tests\Database;
 
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Testing\PendingCommand;
 use MLL\LaravelUtils\Tests\DBTestCase;
 
 use function Safe\file_put_contents;
-use function Safe\glob;
 use function Safe\mkdir;
-use function Safe\rmdir;
-use function Safe\unlink;
 
 final class MigrateCheckCommandTest extends DBTestCase
 {
@@ -56,7 +54,7 @@ final class MigrateCheckCommandTest extends DBTestCase
                 ->expectsOutputToContain('2099_01_01_000000_create_pending_table')
                 ->run();
         } finally {
-            $this->cleanupTempPath($path);
+            File::deleteDirectory($path);
         }
     }
 
@@ -89,7 +87,7 @@ final class MigrateCheckCommandTest extends DBTestCase
                 ->expectsOutputToContain('2099_01_01_000000_create_conditional_should_run_table')
                 ->run();
         } finally {
-            $this->cleanupTempPath($path);
+            File::deleteDirectory($path);
         }
     }
 
@@ -122,7 +120,7 @@ final class MigrateCheckCommandTest extends DBTestCase
                 ->expectsOutputToContain('No pending migrations')
                 ->run();
         } finally {
-            $this->cleanupTempPath($path);
+            File::deleteDirectory($path);
         }
     }
 
@@ -164,7 +162,7 @@ final class MigrateCheckCommandTest extends DBTestCase
                 ->expectsOutputToContain('2099_01_01_000001_create_mixed_pending_table')
                 ->run();
         } finally {
-            $this->cleanupTempPath($path);
+            File::deleteDirectory($path);
         }
     }
 
@@ -199,14 +197,5 @@ final class MigrateCheckCommandTest extends DBTestCase
     private function createMigrationFile(string $path, string $filename, string $content): void
     {
         file_put_contents($path . '/' . $filename, $content);
-    }
-
-    private function cleanupTempPath(string $path): void
-    {
-        foreach (glob($path . '/*') as $file) {
-            assert(is_string($file));
-            unlink($file);
-        }
-        rmdir($path);
     }
 }

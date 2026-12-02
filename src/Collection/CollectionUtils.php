@@ -34,4 +34,20 @@ class CollectionUtils
 
         return new Collection($flat);
     }
+
+    /**
+     * Collect the values of an iterable into a list, keeping every value of a generator that repeats keys.
+     *
+     * @template TValue
+     *
+     * @param iterable<mixed, TValue> $values
+     *
+     * @return Collection<int, TValue>
+     */
+    public static function fromValues(iterable $values): Collection
+    {
+        return new Collection(
+            iterator_to_array($values, preserve_keys: false),
+        );
+    }
 }
