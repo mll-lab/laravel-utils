@@ -54,7 +54,7 @@ final class MigrateCheckCommandTest extends DBTestCase
                 ->expectsOutputToContain('2099_01_01_000000_create_pending_table')
                 ->run();
         } finally {
-            $this->cleanupTempPath($path);
+            File::deleteDirectory($path);
         }
     }
 
@@ -87,7 +87,7 @@ final class MigrateCheckCommandTest extends DBTestCase
                 ->expectsOutputToContain('2099_01_01_000000_create_conditional_should_run_table')
                 ->run();
         } finally {
-            $this->cleanupTempPath($path);
+            File::deleteDirectory($path);
         }
     }
 
@@ -120,7 +120,7 @@ final class MigrateCheckCommandTest extends DBTestCase
                 ->expectsOutputToContain('No pending migrations')
                 ->run();
         } finally {
-            $this->cleanupTempPath($path);
+            File::deleteDirectory($path);
         }
     }
 
@@ -162,7 +162,7 @@ final class MigrateCheckCommandTest extends DBTestCase
                 ->expectsOutputToContain('2099_01_01_000001_create_mixed_pending_table')
                 ->run();
         } finally {
-            $this->cleanupTempPath($path);
+            File::deleteDirectory($path);
         }
     }
 
@@ -197,10 +197,5 @@ final class MigrateCheckCommandTest extends DBTestCase
     private function createMigrationFile(string $path, string $filename, string $content): void
     {
         file_put_contents($path . '/' . $filename, $content);
-    }
-
-    private function cleanupTempPath(string $path): void
-    {
-        File::deleteDirectory($path);
     }
 }
