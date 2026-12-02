@@ -2,6 +2,7 @@
 
 namespace MLL\LaravelUtils\Tests\PHPStan;
 
+use Illuminate\Console\Application as ConsoleApplication;
 use PHPStan\Analyser\Analyser;
 use PHPStan\Analyser\Error;
 use PHPStan\File\FileHelper;
@@ -17,6 +18,7 @@ final class PHPStanExtensionTest extends PHPStanTestCase
     public static function dataIntegrationTests(): iterable
     {
         self::getContainer();
+        ConsoleApplication::forgetBootstrappers();
 
         yield [__DIR__ . '/data/builder.php', [
             6 => ['Calling Illuminate\Database\Eloquent\Builder::create() (as App\Models\User::create()) is forbidden, creating or filling models through arrays prevents static validation from working.'],
