@@ -36,9 +36,7 @@ class CollectionUtils
     }
 
     /**
-     * Collect the values of an iterable into a list, dropping its keys.
-     *
-     * Unlike `new Collection($traversable)`, this keeps every value of a generator that repeats keys, e.g. through multiple `yield from`.
+     * Collect the values of an iterable into a list, keeping every value of a generator that repeats keys.
      *
      * @template TValue
      *
@@ -48,10 +46,8 @@ class CollectionUtils
      */
     public static function fromValues(iterable $values): Collection
     {
-        if ($values instanceof \Traversable) {
-            return new Collection(iterator_to_array($values, false));
-        }
-
-        return new Collection(array_values($values));
+        return new Collection(
+            iterator_to_array($values, preserve_keys: false),
+        );
     }
 }
