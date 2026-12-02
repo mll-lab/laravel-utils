@@ -47,4 +47,37 @@ final class CollectionUtilsTest extends TestCase
             new Collection([]),
         ];
     }
+
+    public function testFromValuesKeepsEveryValueOfGeneratorWithRepeatedKeys(): void
+    {
+        $generator = (static function (): \Generator {
+            yield from ['a', 'b'];
+            yield from ['c', 'd'];
+        })();
+
+        self::assertSame(['a', 'b', 'c', 'd'], CollectionUtils::fromValues($generator)->all());
+    }
+
+    /**
+     * @param array<mixed> $values
+     * @param list<mixed> $list
+     */
+    #[DataProvider('arraysToLists')]
+    public function testFromValuesDropsKeysOfArray(array $values, array $list): void
+    {
+        self::assertSame($list, CollectionUtils::fromValues($values)->all());
+    }
+
+    /**
+     * @return iterable<string, array{
+     *     0: array<mixed>,
+     *     1: list<mixed>,
+     * }>
+     */
+    public static function arraysToLists(): iterable
+    {
+        yield 'associative' => [['x' => 1, 'y' => 2], [1, 2]];
+        yield 'sparse' => [[3 => 1, 7 => 2], [1, 2]];
+        yield 'empty' => [[], []];
+    }
 }

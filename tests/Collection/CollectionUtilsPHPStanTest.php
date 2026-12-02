@@ -12,6 +12,7 @@ final class CollectionUtilsPHPStanTest extends TypeInferenceTestCase
     {
         // path to a file with actual asserts of expected types:
         yield from self::gatherAssertTypes(__DIR__ . '/data/flattenOnce.php');
+        yield from self::gatherAssertTypes(__DIR__ . '/data/fromValues.php');
     }
 
     #[DataProvider('dataFileAsserts')]
