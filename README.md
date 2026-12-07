@@ -148,10 +148,23 @@ Setting the current state again then runs that transition and saves the state ma
 
 Extend `MLL\LaravelUtils\Mail\RobustQueueableMailable` to queue a mail on the queue `mail`.
 It retries for a day, up to 30 minutes apart, so mails survive a mail server outage of several hours.
-Run a worker for that queue:
+An attempt times out after 60 seconds, which Laravel enforces with the `pcntl` extension.
+Set the mail transport's timeout well below that, e.g. 15 seconds, so an unresponsive mail server throws and the attempt is retried after the backoff.
+Run a worker for that queue on a connection whose `retry_after` exceeds 60 seconds, so an attempt the worker killed is retried within minutes instead of failing.
+The connection must read the database and table the mails are queued in, here those of the default `database` connection:
+
+```php
+// config/queue.php
+'database-mail' => [
+    'driver' => 'database',
+    'table' => 'jobs',
+    'queue' => 'mail',
+    'retry_after' => 90,
+],
+```
 
 ```sh
-php artisan queue:work --queue=mail
+php artisan queue:work database-mail --queue=mail
 ```
 
 The PHPStan rules in [`rules.neon`](rules.neon) forbid Laravel notifications.
