@@ -150,7 +150,10 @@ Extend `MLL\LaravelUtils\Mail\RobustQueueableMailable` to queue a mail on the qu
 It retries for a day, up to 30 minutes apart, so mails survive a mail server outage of several hours.
 An attempt times out after 60 seconds, which Laravel enforces with the `pcntl` extension.
 Set the mail transport's timeout well below that, e.g. 15 seconds, so an unresponsive mail server throws and the attempt is retried after the backoff.
-Run a worker for that queue on a connection whose `retry_after` exceeds 60 seconds, so an attempt the worker killed is retried within minutes instead of failing.
+Run a worker for that queue, and for any queue a subclass sets, on a connection whose `retry_after` is a little above 60 seconds, e.g. 90.
+Above 60 seconds, no second worker picks up an attempt that is still running.
+A short `retry_after` brings an attempt the worker killed back within minutes, long before `retryUntil()` passes.
+Mails queued before the upgrade still run with the worker's `--timeout`, so keep that below `retry_after` until they are sent.
 The connection must read the database and table the mails are queued in, here those of the default `database` connection:
 
 ```php

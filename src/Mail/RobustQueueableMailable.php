@@ -21,11 +21,11 @@ abstract class RobustQueueableMailable extends QueueableMailable
      */
     public array $backoff = [60, 300, 900, 1800];
 
-    /** Seconds until the worker kills an attempt, keep the connection's `retry_after` above it. */
+    /** Seconds until the worker kills an attempt, keep the connection's `retry_after` a little above it, e.g. 90. */
     public int $timeout = 60;
 
     /**
-     * Run a queue worker for it on a connection with a short `retry_after`, see https://github.com/mll-lab/laravel-utils#queued-mails.
+     * Run a queue worker for it, see https://github.com/mll-lab/laravel-utils#queued-mails.
      *
      * @var string|null
      */
