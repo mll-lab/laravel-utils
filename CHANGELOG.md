@@ -1,5 +1,11 @@
 # Changelog
 
+## [10.24.0](https://github.com/mll-lab/laravel-utils/compare/v10.23.0...v10.24.0) (2026-12-08)
+
+### Features
+
+* time out RobustQueueableMailable attempts after 60 seconds regardless of the worker ([#64](https://github.com/mll-lab/laravel-utils/issues/64)) ([9f82347](https://github.com/mll-lab/laravel-utils/commit/9f8234780bd86d4c80758ebae8a5030de28e1a49))
+
 ## [10.23.0](https://github.com/mll-lab/laravel-utils/compare/v10.22.0...v10.23.0) (2026-12-02)
 
 ### Features
