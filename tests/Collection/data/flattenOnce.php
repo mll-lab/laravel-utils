@@ -44,3 +44,13 @@ function flattenTemplatedScalars(Collection $scalars): void
 {
     assertType('Illuminate\Support\Collection<int, TScalar of int|string (function flattenTemplatedScalars(), argument)>', CollectionUtils::flattenOnce($scalars));
 }
+
+/**
+ * @template TScalarOrObject of int|stdClass
+ *
+ * @param Collection<int, TScalarOrObject> $scalarsOrObjects
+ */
+function flattenTemplatedScalarsOrObjects(Collection $scalarsOrObjects): void
+{
+    assertType('Illuminate\Support\Collection<int, TScalarOrObject of int|stdClass (function flattenTemplatedScalarsOrObjects(), argument)>', CollectionUtils::flattenOnce($scalarsOrObjects));
+}

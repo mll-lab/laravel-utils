@@ -52,9 +52,13 @@ class FlattenOnceReturnTypeExtension implements DynamicStaticMethodReturnTypeExt
             $valueTypes,
         );
 
+        $flattensNothing = $flatTypes === $valueTypes;
+
         return new GenericObjectType(Collection::class, [
             new IntegerType(),
-            TypeCombinator::union(...$flatTypes),
+            $flattensNothing
+                ? $valueType
+                : TypeCombinator::union(...$flatTypes),
         ]);
     }
 }
