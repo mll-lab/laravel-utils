@@ -29,9 +29,6 @@ final class RobustQueueableMailableTest extends TestCase
         self::assertSame('mail', $mail->queue);
         self::assertSame([60, 300, 900, 1800], $mail->backoff);
         self::assertSame(60, $mail->timeout);
-        self::assertSame(
-            Carbon::createStrict(2026, 11, 14, 10, 0, 0)->getTimestamp(),
-            $mail->retryUntil()->getTimestamp(),
-        );
+        self::assertSame(Carbon::createStrict(2026, 11, 14, 10, 0, 0)->getTimestamp(), $mail->retryUntil()->getTimestamp());
     }
 }

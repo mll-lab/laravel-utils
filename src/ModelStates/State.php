@@ -16,7 +16,7 @@ abstract class State
 
     public static function name(): string
     {
-        $stateClassBaseName = (new \ReflectionClass(get_called_class()))->getShortName();
+        $stateClassBaseName = (new \ReflectionClass(static::class))->getShortName();
 
         return Str::of($stateClassBaseName)
             ->snake()
