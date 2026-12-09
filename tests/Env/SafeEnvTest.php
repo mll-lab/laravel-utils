@@ -2,38 +2,38 @@
 
 namespace MLL\LaravelUtils\Tests\Env;
 
-use Illuminate\Support\Env as LaravelEnv;
-use MLL\LaravelUtils\Env\Env;
+use Illuminate\Support\Env;
+use MLL\LaravelUtils\Env\SafeEnv;
 use MLL\LaravelUtils\Env\InvalidEnvException;
 use MLL\LaravelUtils\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-final class EnvTest extends TestCase
+final class SafeEnvTest extends TestCase
 {
     private const KEY = 'ENV_TEST_DUMMY_VAR';
 
     protected function tearDown(): void
     {
-        LaravelEnv::getRepository()->clear(self::KEY);
+        Env::getRepository()->clear(self::KEY);
         parent::tearDown();
     }
 
     private static function set(string $value): void
     {
-        LaravelEnv::getRepository()->set(self::KEY, $value);
+        Env::getRepository()->set(self::KEY, $value);
     }
 
     public function testStringReturnsValue(): void
     {
         self::set('https://example.com');
 
-        self::assertSame('https://example.com', Env::string(self::KEY));
+        self::assertSame('https://example.com', SafeEnv::string(self::KEY));
     }
 
     public function testStringThrowsWhenMissing(): void
     {
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] is missing.'));
-        Env::string(self::KEY);
+        SafeEnv::string(self::KEY);
     }
 
     public function testStringThrowsWhenEmpty(): void
@@ -41,39 +41,39 @@ final class EnvTest extends TestCase
         self::set('');
 
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] must be a non-empty string.'));
-        Env::string(self::KEY);
+        SafeEnv::string(self::KEY);
     }
 
     public function testTryStringReturnsValue(): void
     {
         self::set('hello');
 
-        self::assertSame('hello', Env::tryString(self::KEY));
+        self::assertSame('hello', SafeEnv::tryString(self::KEY));
     }
 
     public function testTryStringReturnsNullWhenMissing(): void
     {
-        self::assertNull(Env::tryString(self::KEY));
+        self::assertNull(SafeEnv::tryString(self::KEY));
     }
 
     public function testTryStringReturnsNullWhenEmpty(): void
     {
         self::set('');
 
-        self::assertNull(Env::tryString(self::KEY));
+        self::assertNull(SafeEnv::tryString(self::KEY));
     }
 
     public function testIntParsesNumericString(): void
     {
         self::set('42');
 
-        self::assertSame(42, Env::int(self::KEY));
+        self::assertSame(42, SafeEnv::int(self::KEY));
     }
 
     public function testIntThrowsWhenMissing(): void
     {
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] is missing.'));
-        Env::int(self::KEY);
+        SafeEnv::int(self::KEY);
     }
 
     /** @return iterable<string, array{string}> */
@@ -90,19 +90,19 @@ final class EnvTest extends TestCase
         self::set($value);
 
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] must be a numeric string.'));
-        Env::tryInt(self::KEY);
+        SafeEnv::tryInt(self::KEY);
     }
 
     public function testTryIntReturnsValue(): void
     {
         self::set('-7');
 
-        self::assertSame(-7, Env::tryInt(self::KEY));
+        self::assertSame(-7, SafeEnv::tryInt(self::KEY));
     }
 
     public function testTryIntReturnsNullWhenMissing(): void
     {
-        self::assertNull(Env::tryInt(self::KEY));
+        self::assertNull(SafeEnv::tryInt(self::KEY));
     }
 
     /** @return iterable<string, array{string, bool}> */
@@ -119,18 +119,18 @@ final class EnvTest extends TestCase
     {
         self::set($value);
 
-        self::assertSame($expected, Env::bool(self::KEY));
+        self::assertSame($expected, SafeEnv::bool(self::KEY));
     }
 
     public function testBoolThrowsWhenMissing(): void
     {
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] is missing.'));
-        Env::bool(self::KEY);
+        SafeEnv::bool(self::KEY);
     }
 
     public function testTryBoolReturnsNullWhenMissing(): void
     {
-        self::assertNull(Env::tryBool(self::KEY));
+        self::assertNull(SafeEnv::tryBool(self::KEY));
     }
 
     public function testTryBoolThrowsForNonBooleanValue(): void
@@ -138,6 +138,6 @@ final class EnvTest extends TestCase
         self::set('yes');
 
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] must be a boolean (true/false).'));
-        Env::tryBool(self::KEY);
+        SafeEnv::tryBool(self::KEY);
     }
 }

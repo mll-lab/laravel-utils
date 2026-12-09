@@ -2,16 +2,16 @@
 
 namespace MLL\LaravelUtils\Env;
 
-use Illuminate\Support\Env as LaravelEnv;
+use Illuminate\Support\Env;
 
 /**
  * Typed reads of environment variables, for code that runs before or outside config.
  */
-final class Env
+final class SafeEnv
 {
     public static function string(string $key): string
     {
-        $value = LaravelEnv::get($key)
+        $value = Env::get($key)
             ?? throw InvalidEnvException::missing($key);
 
         if (! is_string($value) || $value === '') {
@@ -23,7 +23,7 @@ final class Env
 
     public static function tryString(string $key): ?string
     {
-        $value = LaravelEnv::get($key);
+        $value = Env::get($key);
         if (! is_string($value) || $value === '') {
             return null;
         }
@@ -39,7 +39,7 @@ final class Env
 
     public static function tryInt(string $key): ?int
     {
-        $value = LaravelEnv::get($key);
+        $value = Env::get($key);
         if ($value === null) {
             return null;
         }
@@ -64,7 +64,7 @@ final class Env
 
     public static function tryBool(string $key): ?bool
     {
-        return match (LaravelEnv::get($key)) {
+        return match (Env::get($key)) {
             null => null,
             true, 'true', '1', 1 => true,
             false, 'false', '0', 0 => false,
