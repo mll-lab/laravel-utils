@@ -5,6 +5,42 @@ use MLL\LaravelUtils\Collection\CollectionUtils;
 
 use function PHPStan\Testing\assertType;
 
-/** @var Collection<int, array<int>> $nested */
-$flattened = CollectionUtils::flattenOnce($nested);
-assertType('Illuminate\Support\Collection<int, int>', $flattened);
+/** @var Collection<int, array<int>> $nestedArrays */
+assertType('Illuminate\Support\Collection<int, int>', CollectionUtils::flattenOnce($nestedArrays));
+
+/** @var Collection<int, Collection<int, string>> $nestedCollections */
+assertType('Illuminate\Support\Collection<int, string>', CollectionUtils::flattenOnce($nestedCollections));
+
+/** @var Collection<int, ArrayObject<int, string>> $nestedArrayObjects */
+assertType('Illuminate\Support\Collection<int, string>', CollectionUtils::flattenOnce($nestedArrayObjects));
+
+/** @var Collection<int, stdClass> $objects */
+assertType('Illuminate\Support\Collection<int, stdClass>', CollectionUtils::flattenOnce($objects));
+
+/** @var Collection<int, int> $scalars */
+assertType('Illuminate\Support\Collection<int, int>', CollectionUtils::flattenOnce($scalars));
+
+/** @var Collection<int, int|array<int, string>> $mixedScalarsAndArrays */
+assertType('Illuminate\Support\Collection<int, int|string>', CollectionUtils::flattenOnce($mixedScalarsAndArrays));
+
+/** @var Collection<int, stdClass|Collection<int, string>> $mixedObjectsAndCollections */
+assertType('Illuminate\Support\Collection<int, stdClass|string>', CollectionUtils::flattenOnce($mixedObjectsAndCollections));
+
+/** @var Illuminate\Database\Eloquent\Collection<int, App\Models\User> $users */
+assertType('Illuminate\Support\Collection<int, App\Models\User>', CollectionUtils::flattenOnce($users));
+
+assertType('Illuminate\Support\Collection<int, stdClass>', MLL\LaravelUtils\Tests\Collection\InheritingCollectionUtils::flattenOnce($objects));
+assertType('Illuminate\Support\Collection<int, string>', MLL\LaravelUtils\Tests\Collection\OverridingCollectionUtils::flattenOnce($objects));
+
+/** @var Collection<int, Collection<int, array<int, string>>> $packedArguments */
+assertType('Illuminate\Support\Collection<int, string>', CollectionUtils::flattenOnce(...$packedArguments));
+
+/**
+ * @template TScalar of int|string
+ *
+ * @param Collection<int, TScalar> $scalars
+ */
+function flattenTemplatedScalars(Collection $scalars): void
+{
+    assertType('Illuminate\Support\Collection<int, TScalar of int|string (function flattenTemplatedScalars(), argument)>', CollectionUtils::flattenOnce($scalars));
+}

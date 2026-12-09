@@ -23,4 +23,12 @@ final class CollectionUtilsPHPStanTest extends TypeInferenceTestCase
     ): void {
         $this->assertFileAsserts($assertType, $file, ...$args);
     }
+
+    /** @return array<int, string> */
+    public static function getAdditionalConfigFiles(): array
+    {
+        return [
+            __DIR__ . '/../../extension.neon',
+        ];
+    }
 }

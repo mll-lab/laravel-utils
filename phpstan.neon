@@ -1,4 +1,5 @@
 includes:
+- extension.neon
 - rules.neon
 parameters:
   level: max
