@@ -3,8 +3,8 @@
 namespace MLL\LaravelUtils\Tests\Env;
 
 use Illuminate\Support\Env;
-use MLL\LaravelUtils\Env\SafeEnv;
 use MLL\LaravelUtils\Env\InvalidEnvException;
+use MLL\LaravelUtils\Env\SafeEnv;
 use MLL\LaravelUtils\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
