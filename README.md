@@ -115,6 +115,20 @@ use MLL\LaravelUtils\Config\ConfigUtils;
 $slug = ConfigUtils::tryString('cron-job.slug');
 ```
 
+### Typed env reads
+
+Read environment variables outside config, such as in `sailor.php`, with `Env`.
+A missing or malformed value throws `InvalidEnvException`.
+The `try*` getters return `null` for an unset variable:
+
+```php
+use MLL\LaravelUtils\Env\Env;
+
+$url = Env::string('LIMES_API_URL');
+$port = Env::tryInt('METRICS_PORT');
+$readonly = Env::bool('DB_READONLY');
+```
+
 ### Strict Stubs
 
 To continually keep your stubs updated with the latest and greatest from this package,
