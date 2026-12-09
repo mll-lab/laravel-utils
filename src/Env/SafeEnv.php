@@ -24,8 +24,12 @@ final class SafeEnv
     public static function tryString(string $key): ?string
     {
         $value = Env::get($key);
-        if (! is_string($value) || $value === '') {
+        if ($value === null || $value === '') {
             return null;
+        }
+
+        if (! is_string($value)) {
+            throw InvalidEnvException::invalidString($key);
         }
 
         return $value;

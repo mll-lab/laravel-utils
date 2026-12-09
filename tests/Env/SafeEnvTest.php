@@ -63,6 +63,14 @@ final class SafeEnvTest extends TestCase
         self::assertNull(SafeEnv::tryString(self::KEY));
     }
 
+    public function testTryStringThrowsOnBoolean(): void
+    {
+        self::set('false');
+
+        $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] must be a non-empty string.'));
+        SafeEnv::tryString(self::KEY);
+    }
+
     public function testIntParsesNumericString(): void
     {
         self::set('42');
