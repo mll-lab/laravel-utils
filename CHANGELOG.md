@@ -1,5 +1,11 @@
 # Changelog
 
+## [10.25.2](https://github.com/mll-lab/laravel-utils/compare/v10.25.1...v10.25.2) (2026-12-10)
+
+### Bug Fixes
+
+* leave flattenOnce() of an unconstrained template to the PHPDoc type ([#69](https://github.com/mll-lab/laravel-utils/issues/69)) ([998b239](https://github.com/mll-lab/laravel-utils/commit/998b23957f024619b155946363f1788e4a47bcd2))
+
 ## [10.25.1](https://github.com/mll-lab/laravel-utils/compare/v10.25.0...v10.25.1) (2026-12-10)
 
 ### Bug Fixes
