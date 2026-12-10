@@ -1,5 +1,11 @@
 # Changelog
 
+## [10.25.1](https://github.com/mll-lab/laravel-utils/compare/v10.25.0...v10.25.1) (2026-12-10)
+
+### Bug Fixes
+
+* infer CollectionUtils::flattenOnce() types for non-final, non-iterable elements ([#66](https://github.com/mll-lab/laravel-utils/issues/66)) ([cb8d06f](https://github.com/mll-lab/laravel-utils/commit/cb8d06fbbfcce176cb34f81120a08c7a2f8e3320))
+
 ## [10.25.0](https://github.com/mll-lab/laravel-utils/compare/v10.24.0...v10.25.0) (2026-12-10)
 
 ### Features
