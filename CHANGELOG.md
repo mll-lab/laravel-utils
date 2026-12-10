@@ -1,5 +1,11 @@
 # Changelog
 
+## [10.25.0](https://github.com/mll-lab/laravel-utils/compare/v10.24.0...v10.25.0) (2026-12-10)
+
+### Features
+
+* add typed env getters ([#68](https://github.com/mll-lab/laravel-utils/issues/68)) ([41e13ea](https://github.com/mll-lab/laravel-utils/commit/41e13ea56b8f93733a5db46d16bfff899da159cf))
+
 ## [10.24.0](https://github.com/mll-lab/laravel-utils/compare/v10.23.0...v10.24.0) (2026-12-08)
 
 ### Features
