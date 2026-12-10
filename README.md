@@ -103,6 +103,15 @@ php artisan migrate:check --path=vendor/mll-lab/laravel-utils/migrations
 
 Returns exit code `0` when no migrations are pending, exit code `1` otherwise.
 
+### Flattening collections
+
+`CollectionUtils::flattenOnce()` flattens a collection by one level.
+The PHPStan extension in [`extension.neon`](extension.neon) infers its precise return type.
+It keeps element types that are not certainly iterable, such as Eloquent models, although a subclass that implements `Traversable` would be flattened at runtime.
+Without the extension, those element types become `mixed`.
+
+PHPStan loads [`extension.neon`](extension.neon) and [`rules.neon`](rules.neon) through [phpstan/extension-installer](https://github.com/phpstan/extension-installer), or you include them yourself.
+
 ### Typed config reads
 
 The PHPStan rules in [`rules.neon`](rules.neon) forbid reading config through `config('key')` or `config()->get()`.

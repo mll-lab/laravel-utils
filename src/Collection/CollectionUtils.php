@@ -13,11 +13,11 @@ class CollectionUtils
      *
      * @param Collection<array-key, TValue> $collection
      *
-     * @return Collection<int, (TValue is iterable ? value-of<TValue> : TValue)>
+     * @return Collection<int, (TValue is iterable<mixed, mixed> ? value-of<TValue> : TValue)>
      */
     public static function flattenOnce(Collection $collection): Collection
     {
-        /** @var list<(TValue is iterable<*> ? value-of<TValue> : TValue)> $flat */
+        /** @var list<(TValue is iterable<mixed, mixed> ? value-of<TValue> : TValue)> $flat */
         $flat = [];
 
         foreach ($collection as $item) {
