@@ -54,3 +54,13 @@ function flattenTemplatedScalarsOrObjects(Collection $scalarsOrObjects): void
 {
     assertType('Illuminate\Support\Collection<int, TScalarOrObject of int|stdClass (function flattenTemplatedScalarsOrObjects(), argument)>', CollectionUtils::flattenOnce($scalarsOrObjects));
 }
+
+/**
+ * @template TAnything
+ *
+ * @param Collection<int, TAnything> $anything
+ */
+function flattenTemplatedAnything(Collection $anything): void
+{
+    assertType('Illuminate\Support\Collection<int, mixed>', CollectionUtils::flattenOnce($anything));
+}
