@@ -8,6 +8,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\MethodReflection;
 use PHPStan\Type\DynamicStaticMethodReturnTypeExtension;
 use PHPStan\Type\Generic\GenericObjectType;
+use PHPStan\Type\Generic\TemplateMixedType;
 use PHPStan\Type\IntegerType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
@@ -38,7 +39,7 @@ class FlattenOnceReturnTypeExtension implements DynamicStaticMethodReturnTypeExt
 
         $collectionType = $scope->getType($collectionArgument->value);
         $valueType = $collectionType->getTemplateType(Collection::class, 'TValue');
-        if (! $valueType->isIterable()->maybe()) {
+        if (! $valueType->isIterable()->maybe() || $valueType instanceof TemplateMixedType) {
             return null;
         }
 
