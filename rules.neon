@@ -9,6 +9,14 @@ parameters:
     - 'Illuminate\Support\Facades\Notification'
     message: 'notifications duplicate mailables and need a notifiable wrapper for plain addresses.'
     errorTip: 'Queue a Mailable extending MLL\LaravelUtils\Mail\RobustQueueableMailable instead.'
+  - class:
+    - 'GuzzleHttp\Client'
+    - 'GuzzleHttp\ClientInterface'
+    message: 'it waits forever by default and is invisible to Http::fake() and Http::preventStrayRequests().'
+    errorTip: 'Use Illuminate\Support\Facades\Http or a Saloon connector instead.'
+  - class: 'Spawnia\Sailor\Client\Guzzle'
+    message: 'it waits forever by default and is invisible to Http::fake() and Http::preventStrayRequests().'
+    errorTip: 'Use Spawnia\Sailor\Client\Laravel instead.'
   disallowedMethodCalls:
   - method: 'Illuminate\Database\Eloquent\Model::update()'
     message: 'it assigns attributes through an array and is not type safe, without parameters it is like save().'
