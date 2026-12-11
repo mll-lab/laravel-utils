@@ -10,7 +10,6 @@ on:
 
 env:
   MLL_TEST_DB_HOST: 127.0.0.1
-  MLL_TEST_DB_PORT: 33060
 
 jobs:
   composer-validate:
@@ -32,39 +31,14 @@ jobs:
       - name: "Validate composer.json and composer.lock"
         run: composer validate --strict
 
-  composer-normalize:
-    name: "Normalize composer.json"
+  format:
+    name: "Format"
 
     runs-on: ubuntu-latest
 
-    steps:
-      - name: "Checkout"
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref }}
-
-      - name: "Install PHP with extensions"
-        uses: shivammathur/setup-php@v2
-        with:
-          coverage: none
-          extensions: mbstring
-          php-version: 8.3
-
-      - name: "Install locked dependencies with composer"
-        run: composer install --no-interaction --no-progress --no-suggest
-
-      - name: "Run ergebnis/composer-normalize"
-        run: composer normalize
-
-      - name: "Commit fixes"
-        uses: stefanzweifel/git-auto-commit-action@v4
-        with:
-          commit_message: Normalize composer.json
-
-  php-cs-fixer:
-    name: "Fix PHP codestyle with php-cs-fixer"
-
-    runs-on: ubuntu-latest
+    concurrency:
+      group: format-${{ github.ref }}
+      cancel-in-progress: true
 
     steps:
       - name: "Checkout"
@@ -82,13 +56,16 @@ jobs:
       - name: "Install dependencies with composer"
         run: composer install --no-interaction --no-progress --no-suggest
 
+      - name: "Run ergebnis/composer-normalize"
+        run: composer normalize
+
       - name: "Run php-cs-fixer"
         run: vendor/bin/php-cs-fixer fix
 
       - name: "Commit fixes"
         uses: stefanzweifel/git-auto-commit-action@v4
         with:
-          commit_message: Apply php-cs-fixer changes
+          commit_message: Apply formatting
 
   static-analysis:
     name: PHPStan on PHP ${{ matrix.php-version }} with Laravel ${{ matrix.laravel-version }}
@@ -119,7 +96,8 @@ jobs:
 
       - run: composer require illuminate/contracts:${{ matrix.laravel-version }} laravel/framework:${{ matrix.laravel-version }} --no-interaction --prefer-dist --no-progress
 
-      - run: vendor/bin/phpstan analyse --configuration=phpstan.neon
+      # TODO drop --error-format=raw after https://github.com/actions/runner/issues/4834 is fixed
+      - run: vendor/bin/phpstan analyse --configuration=phpstan.neon --error-format=raw
 
   tests:
     name: "Tests - PHP ${{ matrix.php-version }}, Illuminate ${{ matrix.illuminate }}, ${{ matrix.dependencies }}"
@@ -152,7 +130,7 @@ jobs:
           MYSQL_DATABASE: test
           MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
         ports:
-          - 33060:3306
+          - 3306
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
 
     steps:
@@ -179,6 +157,8 @@ jobs:
 
       - name: "Run unit tests with phpunit/phpunit"
         run: vendor/bin/phpunit
+        env:
+          MLL_TEST_DB_PORT: ${{ job.services.mariadb.ports['3306'] }}
 
   code-coverage:
     name: "Code Coverage"
@@ -196,7 +176,7 @@ jobs:
           MYSQL_DATABASE: test
           MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
         ports:
-          - 33060:3306
+          - 3306
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
 
     steps:
@@ -215,6 +195,8 @@ jobs:
 
       - name: "Collect code coverage"
         run: vendor/bin/phpunit --coverage-cobertura=coverage.xml
+        env:
+          MLL_TEST_DB_PORT: ${{ job.services.mariadb.ports['3306'] }}
 
       - name: "Upload code coverage"
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
