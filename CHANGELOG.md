@@ -1,5 +1,11 @@
 # Changelog
 
+## [10.27.0](https://github.com/mll-lab/laravel-utils/compare/v10.26.0...v10.27.0) (2026-12-16)
+
+### Features
+
+* log outgoing HTTP requests ([#73](https://github.com/mll-lab/laravel-utils/issues/73)) ([4aadeb9](https://github.com/mll-lab/laravel-utils/commit/4aadeb9b5b44b7d9d0b88b858f2c922665b40842))
+
 ## [10.26.0](https://github.com/mll-lab/laravel-utils/compare/v10.25.2...v10.26.0) (2026-12-16)
 
 ### Features
