@@ -11,13 +11,14 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use MLL\LaravelUtils\Http\LogOutgoingRequests;
 use MLL\LaravelUtils\Tests\TestCase;
+use Mockery\MockInterface;
 use Psr\Http\Message\RequestInterface;
 
 final class LogOutgoingRequestsTest extends TestCase
 {
     public function testLogsResponseWithConfiguredTimeoutsButNoQueryOrCredentials(): void
     {
-        $log = Log::spy();
+        $log = $this->spyLog();
         Http::globalMiddleware(new LogOutgoingRequests());
         Http::fake(['*' => Http::response(status: 204)]);
 
@@ -38,7 +39,7 @@ final class LogOutgoingRequestsTest extends TestCase
 
     public function testLogsTimeoutAndKeepsPreviousOnStats(): void
     {
-        $log = Log::spy();
+        $log = $this->spyLog();
         $curlErrorOperationTimedOut = 28;
         $request = new Request('POST', 'https://service.test/graphql');
         $previousTransferStats = null;
@@ -80,12 +81,21 @@ final class LogOutgoingRequestsTest extends TestCase
 
     public function testRegisterSkipsUnitTests(): void
     {
-        $log = Log::spy();
+        $log = $this->spyLog();
         LogOutgoingRequests::register();
         Http::fake(['*' => Http::response()]);
 
         Http::get('https://service.test');
 
         $log->shouldNotHaveReceived('info');
+    }
+
+    protected function spyLog(): MockInterface
+    {
+        $log = Log::spy();
+        // The lowest Guzzle versions log PHP 8.4 deprecations through a channel
+        $log->allows('channel')->andReturnSelf();
+
+        return $log;
     }
 }
