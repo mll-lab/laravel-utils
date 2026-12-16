@@ -196,6 +196,21 @@ php artisan queue:work database-mail --queue=mail
 The PHPStan rules in [`rules.neon`](rules.neon) forbid Laravel notifications.
 Use such a mailable instead.
 
+### Logging outgoing HTTP requests
+
+Register `MLL\LaravelUtils\Http\LogOutgoingRequests` in a service provider to log every attempt of the `Http` client, failed ones included:
+
+```php
+public function boot(): void
+{
+    \MLL\LaravelUtils\Http\LogOutgoingRequests::register();
+}
+```
+
+Each line has the message `Outgoing HTTP request` and the context `method`, `host`, `path`, `status`, `seconds`, `connect_seconds`, `timeout`, `connect_timeout` and `curl_error`.
+It leaves out the query, credentials, bodies and error messages, since they may carry secrets.
+Unit tests log nothing.
+
 ## Changelog
 
 See [`CHANGELOG.md`](CHANGELOG.md).
