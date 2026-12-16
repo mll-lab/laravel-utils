@@ -61,6 +61,18 @@ final class PHPStanExtensionTest extends PHPStanTestCase
             13 => ['Class Illuminate\\Support\\Facades\\Notification is forbidden, notifications duplicate mailables and need a notifiable wrapper for plain addresses.'],
         ]];
 
+        yield [__DIR__ . '/data/http.php', [
+            3 => ['Namespace GuzzleHttp\\Client is forbidden, it waits forever by default and is invisible to Http::fake() and Http::preventStrayRequests().'],
+            4 => ['Namespace GuzzleHttp\\ClientInterface is forbidden, it waits forever by default and is invisible to Http::fake() and Http::preventStrayRequests().'],
+            5 => ['Namespace Spawnia\\Sailor\\Client\\Guzzle is forbidden, it waits forever by default and is invisible to Http::fake() and Http::preventStrayRequests().'],
+            10 => ['Interface GuzzleHttp\\ClientInterface is forbidden, it waits forever by default and is invisible to Http::fake() and Http::preventStrayRequests().'],
+            14 => ['Class GuzzleHttp\\Client is forbidden, it waits forever by default and is invisible to Http::fake() and Http::preventStrayRequests().'],
+            16 => [
+                'Class Spawnia\\Sailor\\Client\\Guzzle is forbidden, it waits forever by default and is invisible to Http::fake() and Http::preventStrayRequests().',
+                'Instantiated class Spawnia\\Sailor\\Client\\Guzzle not found.',
+            ],
+        ]];
+
         yield [__DIR__ . '/data/collection.php', [
             11 => ['Calling Illuminate\Support\Collection::keyBy() is forbidden, because string keys are not type safe.'],
             12 => ['Calling Illuminate\Support\Collection::sortBy() is forbidden, because string keys are not type safe.'],
