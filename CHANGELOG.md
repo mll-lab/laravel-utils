@@ -1,5 +1,11 @@
 # Changelog
 
+## [10.26.0](https://github.com/mll-lab/laravel-utils/compare/v10.25.2...v10.26.0) (2026-12-16)
+
+### Features
+
+* forbid Guzzle clients in favor of the Http facade or Saloon ([#70](https://github.com/mll-lab/laravel-utils/issues/70)) ([e8e65ce](https://github.com/mll-lab/laravel-utils/commit/e8e65cea52cabda026ec0139926b65e0bf9c8bfa))
+
 ## [10.25.2](https://github.com/mll-lab/laravel-utils/compare/v10.25.1...v10.25.2) (2026-12-10)
 
 ### Bug Fixes
