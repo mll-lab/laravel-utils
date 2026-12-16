@@ -1,7 +1,10 @@
 <?php declare(strict_types=1);
 
+use App\Models\User;
 use Illuminate\Support\Collection;
 use MLL\LaravelUtils\Collection\CollectionUtils;
+use MLL\LaravelUtils\Tests\Collection\InheritingCollectionUtils;
+use MLL\LaravelUtils\Tests\Collection\OverridingCollectionUtils;
 
 use function PHPStan\Testing\assertType;
 
@@ -26,11 +29,11 @@ assertType('Illuminate\Support\Collection<int, int|string>', CollectionUtils::fl
 /** @var Collection<int, stdClass|Collection<int, string>> $mixedObjectsAndCollections */
 assertType('Illuminate\Support\Collection<int, stdClass|string>', CollectionUtils::flattenOnce($mixedObjectsAndCollections));
 
-/** @var Illuminate\Database\Eloquent\Collection<int, App\Models\User> $users */
+/** @var Illuminate\Database\Eloquent\Collection<int, User> $users */
 assertType('Illuminate\Support\Collection<int, App\Models\User>', CollectionUtils::flattenOnce($users));
 
-assertType('Illuminate\Support\Collection<int, stdClass>', MLL\LaravelUtils\Tests\Collection\InheritingCollectionUtils::flattenOnce($objects));
-assertType('Illuminate\Support\Collection<int, string>', MLL\LaravelUtils\Tests\Collection\OverridingCollectionUtils::flattenOnce($objects));
+assertType('Illuminate\Support\Collection<int, stdClass>', InheritingCollectionUtils::flattenOnce($objects));
+assertType('Illuminate\Support\Collection<int, string>', OverridingCollectionUtils::flattenOnce($objects));
 
 /** @var Collection<int, Collection<int, array<int, string>>> $packedArguments */
 assertType('Illuminate\Support\Collection<int, string>', CollectionUtils::flattenOnce(...$packedArguments));

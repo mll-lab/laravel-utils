@@ -59,6 +59,9 @@ jobs:
       - name: "Run ergebnis/composer-normalize"
         run: composer normalize
 
+      - name: "Run rector"
+        run: vendor/bin/rector process
+
       - name: "Run php-cs-fixer"
         run: vendor/bin/php-cs-fixer fix
 
