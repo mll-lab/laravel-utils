@@ -18,14 +18,14 @@ final class SafeEnvTest extends TestCase
         parent::tearDown();
     }
 
-    private static function set(string $value): void
+    private function set(string $value): void
     {
         Env::getRepository()->set(self::KEY, $value);
     }
 
     public function testStringReturnsValue(): void
     {
-        self::set('https://example.com');
+        $this->set('https://example.com');
 
         self::assertSame('https://example.com', SafeEnv::string(self::KEY));
     }
@@ -38,7 +38,7 @@ final class SafeEnvTest extends TestCase
 
     public function testStringThrowsWhenEmpty(): void
     {
-        self::set('');
+        $this->set('');
 
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] must be a non-empty string.'));
         SafeEnv::string(self::KEY);
@@ -46,7 +46,7 @@ final class SafeEnvTest extends TestCase
 
     public function testTryStringReturnsValue(): void
     {
-        self::set('hello');
+        $this->set('hello');
 
         self::assertSame('hello', SafeEnv::tryString(self::KEY));
     }
@@ -58,14 +58,14 @@ final class SafeEnvTest extends TestCase
 
     public function testTryStringReturnsNullWhenEmpty(): void
     {
-        self::set('');
+        $this->set('');
 
         self::assertNull(SafeEnv::tryString(self::KEY));
     }
 
     public function testTryStringThrowsOnBoolean(): void
     {
-        self::set('false');
+        $this->set('false');
 
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] must be a non-empty string.'));
         SafeEnv::tryString(self::KEY);
@@ -73,7 +73,7 @@ final class SafeEnvTest extends TestCase
 
     public function testIntParsesNumericString(): void
     {
-        self::set('42');
+        $this->set('42');
 
         self::assertSame(42, SafeEnv::int(self::KEY));
     }
@@ -95,7 +95,7 @@ final class SafeEnvTest extends TestCase
     #[DataProvider('invalidInts')]
     public function testTryIntThrowsForInvalidValue(string $value): void
     {
-        self::set($value);
+        $this->set($value);
 
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] must be a numeric string.'));
         SafeEnv::tryInt(self::KEY);
@@ -103,7 +103,7 @@ final class SafeEnvTest extends TestCase
 
     public function testTryIntReturnsValue(): void
     {
-        self::set('-7');
+        $this->set('-7');
 
         self::assertSame(-7, SafeEnv::tryInt(self::KEY));
     }
@@ -125,7 +125,7 @@ final class SafeEnvTest extends TestCase
     #[DataProvider('bools')]
     public function testBool(string $value, bool $expected): void
     {
-        self::set($value);
+        $this->set($value);
 
         self::assertSame($expected, SafeEnv::bool(self::KEY));
     }
@@ -143,7 +143,7 @@ final class SafeEnvTest extends TestCase
 
     public function testTryBoolThrowsForNonBooleanValue(): void
     {
-        self::set('yes');
+        $this->set('yes');
 
         $this->expectExceptionObject(new InvalidEnvException('Environment variable [ENV_TEST_DUMMY_VAR] must be a boolean (true/false).'));
         SafeEnv::tryBool(self::KEY);
