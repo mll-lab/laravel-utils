@@ -113,16 +113,6 @@ final class CronsCheckInTest extends TestCase
         self::assertEquals(CheckInStatus::error(), $this->checkIns[3]->getStatus());
     }
 
-    public function testRegisteringTwiceChecksInOnce(): void
-    {
-        CronsCheckIn::register();
-        $this->setSlug('nightly-job');
-
-        $this->dispatchCommand(exitCode: 0);
-
-        self::assertCount(2, $this->checkIns);
-    }
-
     public function testReportsDuration(): void
     {
         $this->setSlug('nightly-job');

@@ -215,7 +215,8 @@ Unit tests log nothing.
 
 Register `MLL\LaravelUtils\Sentry\CronsCheckIn` to report every Artisan command as a [Sentry cron check-in](https://docs.sentry.io/platforms/php/crons).
 It suits CronJobs that something else schedules, such as Kubernetes, where Laravel's scheduler integration does not apply.
-It requires `sentry/sentry`, which is optional and only needed once you call `register()`:
+It requires `sentry/sentry`, which is optional and only needed once you call `register()`.
+Call it once per application:
 
 ```php
 public function boot(): void

@@ -5,7 +5,6 @@ namespace MLL\LaravelUtils\Sentry;
 use Carbon\Carbon;
 use Illuminate\Console\Events\CommandFinished;
 use Illuminate\Console\Events\CommandStarting;
-use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Facades\Event;
 use MLL\LaravelUtils\Env\SafeEnv;
 use Sentry\CheckInStatus;
@@ -28,23 +27,14 @@ final class CronsCheckIn
     /** @var array<int, array{checkInID: ?string, startedAt: Carbon}> Nested commands run through Artisan::call() dispatch the events as well. */
     private static array $running = [];
 
-    private static ?Dispatcher $registeredOn = null;
-
     public static function register(): void
     {
         if (! function_exists('Sentry\captureCheckIn')) {
             throw new \RuntimeException('CronsCheckIn requires sentry/sentry ^4, run: composer require sentry/sentry');
         }
 
-        $events = Event::getFacadeRoot();
-        assert($events instanceof Dispatcher);
-        if (self::$registeredOn === $events) {
-            return;
-        }
-
-        self::$registeredOn = $events;
-        $events->listen(CommandStarting::class, self::starting(...));
-        $events->listen(CommandFinished::class, self::finished(...));
+        Event::listen(CommandStarting::class, self::starting(...));
+        Event::listen(CommandFinished::class, self::finished(...));
     }
 
     private static function starting(CommandStarting $commandStarting): void
