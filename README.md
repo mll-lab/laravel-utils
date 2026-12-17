@@ -211,6 +211,24 @@ Each line has the message `Outgoing HTTP request` and the context `method`, `hos
 It leaves out the query, credentials, bodies and error messages, since they may carry secrets.
 Unit tests log nothing.
 
+### Sentry cron check-ins
+
+Register `MLL\LaravelUtils\Sentry\CronsCheckIn` to report every Artisan command as a [Sentry cron check-in](https://docs.sentry.io/platforms/php/crons).
+It suits CronJobs that something else schedules, such as Kubernetes, where Laravel's scheduler integration does not apply.
+It requires `sentry/sentry`, which is optional and only needed once you call `register()`.
+Call it once per application:
+
+```php
+public function boot(): void
+{
+    \MLL\LaravelUtils\Sentry\CronsCheckIn::register();
+}
+```
+
+The check-in slug is the environment variable `CRON_JOB_SLUG`, so the CronJob sets it and the application needs no configuration.
+Commands run without it are not reported.
+Reports use the check-in `in_progress`, then `ok` or `error` depending on the exit code, with the duration.
+
 ## Changelog
 
 See [`CHANGELOG.md`](CHANGELOG.md).
