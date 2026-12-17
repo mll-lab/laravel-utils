@@ -1,5 +1,11 @@
 # Changelog
 
+## [10.28.0](https://github.com/mll-lab/laravel-utils/compare/v10.27.0...v10.28.0) (2026-12-17)
+
+### Features
+
+* check in Artisan commands as Sentry crons ([#75](https://github.com/mll-lab/laravel-utils/issues/75)) ([722d02a](https://github.com/mll-lab/laravel-utils/commit/722d02a91a6041f30a36010918d4fbb5e448b698))
+
 ## [10.27.0](https://github.com/mll-lab/laravel-utils/compare/v10.26.0...v10.27.0) (2026-12-16)
 
 ### Features
