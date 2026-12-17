@@ -133,7 +133,8 @@ final class CronsCheckInTest extends TestCase
         Carbon::setTestNow('2026-01-01 00:00:05');
         Event::dispatch(new CommandFinished('foo', $input, new NullOutput(), 0));
 
-        self::assertSame(5.0, $this->checkIns[1]->getDuration());
+        // Carbon 2 measures int seconds, Carbon 3 float
+        self::assertSame(5.0, (float) $this->checkIns[1]->getDuration());
     }
 
     public function testReportsFinishWithoutStart(): void
